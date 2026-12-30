@@ -4,7 +4,7 @@
 
 class ExtendedKalmanFilter{
     public:
-    ExtendedKalmanFilter(const Eigen::Matrix3d& Q, const Eigen::Matrix2d& R);
+    ExtendedKalmanFilter(const Eigen::Matrix2d& M, const Eigen::Matrix2d& R);
     void initialize(const Eigen::Vector3d& robot_init_state, 
                     const Eigen::Matrix3d& init_P);
     
@@ -19,7 +19,7 @@ class ExtendedKalmanFilter{
     private:
     Eigen::Vector3d robot_state_;
     Eigen::Matrix3d P_;
-    Eigen::Matrix3d Q_;
+    Eigen::Matrix2d M_;
     Eigen::Matrix2d R_;
     bool filter_initialized_;
     RobotModel model_;

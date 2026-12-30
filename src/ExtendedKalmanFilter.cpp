@@ -2,8 +2,8 @@
 #include <stdexcept>
 #include <cmath>
 //Constructor
-ExtendedKalmanFilter::ExtendedKalmanFilter(const Eigen::Matrix3d& Q, const Eigen::Matrix2d& R)
-: Q_(Q), R_(R), filter_initialized_(false){}
+ExtendedKalmanFilter::ExtendedKalmanFilter(const Eigen::Matrix2d& M, const Eigen::Matrix2d& R)
+: M_(M), R_(R), filter_initialized_(false){}
 
 //Initialization of the filter
 void ExtendedKalmanFilter::initialize(const Eigen::Vector3d& robot_init_state, const Eigen::Matrix3d& init_P){
@@ -22,10 +22,13 @@ void ExtendedKalmanFilter::predict(double v, double omega, double dt){
     Eigen::Matrix3d F = Eigen::Matrix3d::Identity();
     F(0,2) = -v*std::sin(theta)*dt;
     F(1,2) = v*std::cos(theta)*dt;
-    
+    Eigen::Matrix<double, 3, 2> G;
+    G << std::cos(theta)*dt, 0,
+         std::sin(theta)*dt, 0,
+                          0, dt;
 
     robot_state_ = model_.predict(robot_state_, v, omega, dt);
-    P_ = F * P_ * F.transpose() + Q_;
+    P_ = F * P_ * F.transpose() + G*M_*G.transpose();
     
 }
 
